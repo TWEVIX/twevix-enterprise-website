@@ -223,7 +223,8 @@
           <h3 style="font-size:22px;font-weight:800;margin-bottom:8px;">Download Standardized SME Forecasting &amp; Sentiment Templates</h3>
           <p style="font-size:14px;color:#CBD5E1;">Unlock our 4-file Excel &amp; PDF Starter Kit (Operations &amp; RFM, Inventory Forecast, Multilingual NLP, and SOP Checklist) ready for the Twevix Enterprise™ Diagnostic OS.</p>
         </div>
-        <form class="toolkit-form" onsubmit="claimEnterpriseKit(event)">
+        <form class="toolkit-form" onsubmit="claimEnterpriseKit(event)" target="_self">
+
           <div class="form-row">
             <input type="text" id="entName" class="input" placeholder="Your Name / Company" required />
             <input type="email" id="entEmail" class="input" placeholder="Work Email" required />
@@ -338,40 +339,40 @@
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
-     function claimEnterpriseKit(event) {
-  event.preventDefault();
-  var nameInput = document.getElementById('entName');
-  var emailInput = document.getElementById('entEmail');
-  var msg = document.getElementById('ent-msg');
-  var btn = event.target.querySelector('button[type="submit"]');
+    function claimEnterpriseKit(e) {
+      e.preventDefault();
+      var nameInput = document.getElementById('entName');
+      var emailInput = document.getElementById('entEmail');
+      var msg = document.getElementById('ent-msg');
+      var btn = e.target.querySelector('button[type="submit"]');
 
-  var formData = new FormData();
-  formData.append('name', nameInput.value);
-  formData.append('email', emailInput.value);
+      var formData = new FormData();
+      formData.append('name', nameInput.value);
+      formData.append('email', emailInput.value);
 
-  btn.disabled = true;
-  btn.textContent = 'Sending Starter Kit...';
+      btn.disabled = true;
+      btn.textContent = 'Sending Starter Kit...';
 
-  fetch('https://script.google.com/macros/s/AKfycbyxGSSJVO-5328707AyDlMauZjnyf9h0cEs3iSwITHjscPuKbJSzQ3T4S0bEipmg4ct/exec', {
-    method: 'POST',
-    body: formData,
-    mode: 'no-cors'
-  })
-  .then(function() {
-    msg.style.display = 'block';
-    msg.textContent = '✓ Sent! Check your inbox for your 4-file SME Diagnostic Starter Kit.';
-    event.target.reset();
-    btn.disabled = false;
-    btn.textContent = '🎁 Unlock Free SME Diagnostic Kit Now →';
-  })
-  .catch(function() {
-    msg.style.display = 'block';
-    msg.style.color = '#FCA5A5';
-    msg.textContent = '⚠️ Something went wrong. Please try again.';
-    btn.disabled = false;
-    btn.textContent = '🎁 Unlock Free SME Diagnostic Kit Now →';
-  });
-}
+      fetch('https://script.google.com/macros/s/AKfycbyxGSSJVO-5328707AyDlMauZjnyf9h0cEs3iSwITHjscPuKbJSzQ3T4S0bEipmg4ct/exec', {
+        method: 'POST',
+        body: formData,
+        mode: 'no-cors'
+      })
+      .then(function() {
+        msg.style.display = 'block';
+        msg.textContent = '✓ Sent! Check your inbox for your 4-file SME Diagnostic Starter Kit.';
+        e.target.reset();
+        btn.disabled = false;
+        btn.textContent = '🎁 Unlock Free SME Diagnostic Kit Now →';
+      })
+      .catch(function() {
+        msg.style.display = 'block';
+        msg.style.color = '#FCA5A5';
+        msg.textContent = '⚠️ Something went wrong. Please try again.';
+        btn.disabled = false;
+        btn.textContent = '🎁 Unlock Free SME Diagnostic Kit Now →';
+      });
+    }
 
   </script>
 
