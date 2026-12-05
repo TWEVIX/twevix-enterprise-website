@@ -338,14 +338,41 @@
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
-          _subject: "Twevix Enterprise SME Diagnostic Kit Unlocked: " + name,
-          company_name: name,
-          work_email: email
-        })
-      }).finally(() => {
-        window.open("https://drive.google.com/drive/folders/1qEItrmHEmm759LYTMpSSKahpQnMW7pEs?usp=sharing", "_blank");
-      });
-    }
+     function claimEnterpriseKit(event) {
+  event.preventDefault();
+  var nameInput = document.getElementById('entName');
+  var emailInput = document.getElementById('entEmail');
+  var msg = document.getElementById('ent-msg');
+  var btn = event.target.querySelector('button[type="submit"]');
+
+  var formData = new FormData();
+  formData.append('name', nameInput.value);
+  formData.append('email', emailInput.value);
+
+  btn.disabled = true;
+  btn.textContent = 'Sending Starter Kit...';
+
+  fetch('https://script.google.com/macros/s/AKfycbyxGSSJVO-5328707AyDlMauZjnyf9h0cEs3iSwITHjscPuKbJSzQ3T4S0bEipmg4ct/exec', {
+    method: 'POST',
+    body: formData,
+    mode: 'no-cors'
+  })
+  .then(function() {
+    msg.style.display = 'block';
+    msg.textContent = '✓ Sent! Check your inbox for your 4-file SME Diagnostic Starter Kit.';
+    event.target.reset();
+    btn.disabled = false;
+    btn.textContent = '🎁 Unlock Free SME Diagnostic Kit Now →';
+  })
+  .catch(function() {
+    msg.style.display = 'block';
+    msg.style.color = '#FCA5A5';
+    msg.textContent = '⚠️ Something went wrong. Please try again.';
+    btn.disabled = false;
+    btn.textContent = '🎁 Unlock Free SME Diagnostic Kit Now →';
+  });
+}
+
   </script>
 
 </body>
