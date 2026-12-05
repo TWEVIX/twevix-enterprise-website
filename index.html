@@ -328,17 +328,7 @@
     </div>
   </footer>
 
-  <script>
-    function claimEnterpriseKit(e) {
-      e.preventDefault();
-      const name = document.getElementById("entName").value;
-      const email = document.getElementById("entEmail").value;
-      document.getElementById("ent-msg").style.display = "block";
-
-      fetch("https://formspree.io/f/mnpdrwna", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
+  <script> 
     function claimEnterpriseKit(e) {
       e.preventDefault();
       var nameInput = document.getElementById('entName');
