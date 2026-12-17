@@ -134,9 +134,65 @@ body { background-color: var(--slate-bg); color: var(--text-main); line-height: 
     .input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #CBD5E1; font-size: 13px; color: var(--navy); background: #fff; }
 
     @media (max-width: 900px) {
-      .hero-grid, .grid-2, .toolkit-banner { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
+  .container {
+    padding: 0 14px;
+  }
+
+  .hero-grid, .grid-2, .grid-3, .grid-4, .toolkit-banner, .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-inner {
+    height: auto;
+    padding: 10px 0;
+    gap: 8px;
+  }
+
+  .brand {
+    white-space: normal;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .brand img {
+    height: 36px;
+    width: 36px;
+  }
+
+  .brand-title {
+    font-size: 14px;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .nav-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .nav-actions .btn,
+  .nav-actions .btn-sm {
+    padding: 7px 11px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+
+  .hero {
+    padding: 36px 0 48px;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+
   </style>
 </head>
 <body>
