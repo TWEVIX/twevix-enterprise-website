@@ -218,6 +218,11 @@ body { background-color: var(--slate-bg); color: var(--text-main); line-height: 
   .container {
     padding: 0 14px;
   }
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
 
   .hero-grid, .grid-2, .grid-3, .grid-4, .toolkit-banner, .form-row {
     grid-template-columns: 1fr;
@@ -293,11 +298,29 @@ body { background-color: var(--slate-bg); color: var(--text-main); line-height: 
         <a href="#engines">4 Enterprise Engines</a>
     <!-- <a href="https://twevix-pulse-talent.streamlit.app/" target="_blank">Hire Analyst Squads</a> -->
         <a href="https://twevix-pulse-verify.streamlit.app/" target="_blank">SHA-256 Verifier</a>
-      </nav>
-      <div class="nav-actions">
-<a href="#pricing" class="btn btn-cyan btn-sm">Launch Diagnostic OS →</a>
-      </div>
+        </nav>
+    <div class="nav-actions">
+      <a href="#pricing" class="btn btn-cyan btn-sm">Launch Diagnostic OS →</a>
+      <button type="button" class="mobile-menu-btn" id="openMobileMenu" aria-label="Open navigation menu">&#9776;</button>
     </div>
+  </div>
+</header>
+
+<!-- MOBILE NAVIGATION DRAWER -->
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <div class="mobile-drawer-panel">
+    <div class="mobile-drawer-header">
+      <span>Twevix Enterprise™</span>
+      <button type="button" class="mobile-drawer-close" id="closeMobileMenu" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <nav class="mobile-drawer-links">
+      <a href="#verticals">Solutions</a>
+      <a href="#engines">4 Enterprise Engines</a>
+      <a href="https://twevix-pulse-verify.streamlit.app/" target="_blank" rel="noopener">SHA-256 Verifier</a>
+    </nav>
+  </div>
+</div>
+
   </header>
 
   <!-- HERO -->
