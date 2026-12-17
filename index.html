@@ -42,8 +42,13 @@
       --border: #E2E8F0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { background-color: var(--slate-bg); color: var(--text-main); line-height: 1.6; }
+html, body { 
+  max-width: 100%; 
+  overflow-x: hidden; 
+}
+html { scroll-behavior: smooth; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+body { background-color: var(--slate-bg); color: var(--text-main); line-height: 1.6; }
+
     h1, h2, h3, .brand-title { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
     a { text-decoration: none; color: inherit; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
