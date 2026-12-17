@@ -307,19 +307,20 @@ body { background-color: var(--slate-bg); color: var(--text-main); line-height: 
 </header>
 
 <!-- MOBILE NAVIGATION DRAWER -->
-<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+<div class="mobile-drawer" id="mobileDrawer" onclick="if(event.target===this)this.classList.remove('open')" aria-hidden="true">
   <div class="mobile-drawer-panel">
     <div class="mobile-drawer-header">
       <span>Twevix Enterprise™</span>
-<button type="button" class="mobile-menu-btn" id="openMobileMenu" onclick="document.getElementById('mobileDrawer').classList.add('open')" aria-label="Open navigation menu">&#9776;</button>
+      <button type="button" class="mobile-drawer-close" id="closeMobileMenu" onclick="document.getElementById('mobileDrawer').classList.remove('open')" aria-label="Close navigation menu">&times;</button>
     </div>
     <nav class="mobile-drawer-links">
-      <a href="#verticals">Solutions</a>
-      <a href="#engines">4 Enterprise Engines</a>
-      <a href="https://twevix-pulse-verify.streamlit.app/" target="_blank" rel="noopener">SHA-256 Verifier</a>
+      <a href="#verticals" onclick="document.getElementById('mobileDrawer').classList.remove('open')">Solutions</a>
+      <a href="#engines" onclick="document.getElementById('mobileDrawer').classList.remove('open')">4 Enterprise Engines</a>
+      <a href="https://streamlit.app" target="_blank" rel="noopener" onclick="document.getElementById('mobileDrawer').classList.remove('open')">SHA-256 Verifier</a>
     </nav>
   </div>
 </div>
+
 
   </header>
 
